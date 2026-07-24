@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sound-Bam - Konsertrigging & Lydløsninger</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header/Navbar */
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #00d4ff;
+            text-shadow: 0 0 10px #00d4ff;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #00d4ff;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px #00d4ff;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #00d4ff;
+            color: #1a1a2e;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #00a8cc;
+            transform: scale(1.05);
+        }
+
+        /* Services Section */
+        .services {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 2rem;
+        }
+
+        .services h2 {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #1a1a2e;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            border: 2px solid #00d4ff;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.3);
+        }
+
+        .service-card h3 {
+            color: #00d4ff;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-info {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(0, 212, 255, 0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 2px solid #00d4ff;
+        }
+
+        .contact-info p {
+            font-size: 1.2rem;
+            margin: 1rem 0;
+        }
+
+        .contact-info strong {
+            color: #00d4ff;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            background: #00d4ff;
+            color: #1a1a2e;
+            padding: 0.7rem 1.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .contact-links a:hover {
+            background: #00a8cc;
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background: #0f0f1e;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">🎵 Sound-Bam</div>
+            <ul>
+                <li><a href="#services">Tjenester</a></li>
+                <li><a href="#contact">Kontakt</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Sound-Bam 🎸</h1>
+        <p>Din partner for profesjonell lydrigging og lysshow</p>
+        <p style="font-size: 1rem; color: #00d4ff;">Små og store konserter • Lyd • Lys • Utstyr</p>
+        <a href="#contact" class="btn">Ta kontakt med oss</a>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2>Våre Tjenester</h2>
+        <div class="service-grid">
+            <div class="service-card">
+                <div class="icon">🎤</div>
+                <h3>Leieutstyr</h3>
+                <p>Profesjonelt lydanlegg, mikrofoner, høyttalere og annet konsertrigg. Vi har alt du trenger for små eller store arrangementer.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon">🔊</div>
+                <h3>Lyd & Sound</h3>
+                <p>Profesjonell lydstyring og teknisk support. Vi sikrer perfekt lyd på din konsert eller arrangement, uavhengig av størrelse.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon">💡</div>
+                <h3>Lysshow & Lys</h3>
+                <p>Spektakulære lysshow og scenelysing. Vi skaper den perfekte stemning med moderne lysteknologi og kreativt design.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon">🎼</div>
+                <h3>Konsertrigging</h3>
+                <p>Komplett rigging av små og store konserter. Fra planlegging til gjennomføring - vi tar oss av alt det tekniske.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon">👨‍💼</div>
+                <h3>Teknisk Support</h3>
+                <p>Profesjonell tekniker til stede under hele arrangementet. Vi sikrer at alt fungerer perfekt fra start til slutt.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon">📋</div>
+                <h3>Konsultasjon</h3>
+                <p>Vi hjelper deg med planlegging av ditt arrangement. Få ekspertråd om utstyr, layout og teknisk gjennomføring.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2>Kontakt Oss</h2>
+        <div class="contact-info">
+            <p>Klar for å gjøre ditt arrangement spektakulært?</p>
+            <p><strong>E-post:</strong> Samuelfalch10@icloud.com</p>
+            <p><strong>Telefon:</strong> 90264819</p>
+            <div class="contact-links">
+                <a href="mailto:Samuelfalch10@icloud.com">📧 Send e-post</a>
+                <a href="tel:90264819">📞 Ring oss</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Sound-Bam. Alle rettigheter reservert.</p>
+        <p>Din partner for profesjonell lydrigging og lysshow</p>
+    </footer>
+</body>
+</html>
